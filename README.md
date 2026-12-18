@@ -108,21 +108,26 @@ The frontend is built using Next.js, a React framework that enables server-side 
 
 ### Docker
 
-To run the application using Docker: **Do not**
+Run both services with Docker Compose.
 
-** Don't do this. It broke our whole project. Will be fixed soon **
-
-1. **Build and run the backend container**:
-   ```bash
-   docker build -t backend -f backend/flask.dockerfile .
-   docker run -p 4000:4000 backend
+1. **Create a `.env` file in the repo root** with the values Compose passes into the containers:
+   ```
+   DATABASE_URL=
+   OPENAI_API_KEY=
+   ASSEMBLYAI_API_KEY=
+   PINECONE_API_KEY=
+   ELASTICSEARCH_URL=
+   ELASTICSEARCH_API_KEY=
+   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+   CLERK_SECRET_KEY=
    ```
 
-2. **Build and run the frontend container**:
+2. **Build and start everything**:
    ```bash
-   docker build -t frontend -f frontend/next.dockerfile .
-   docker run -p 3000:3000 frontend
+   docker compose up --build
    ```
+
+   The frontend is served at http://localhost:3000 and the backend at http://localhost:4000.
 
 ## Additional Resources
 
